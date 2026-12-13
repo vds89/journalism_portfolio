@@ -21,7 +21,7 @@ npm run dev
 - `src/app/(site)` pagine pubbliche; `src/app/admin` area riservata e Server Actions (`actions.ts`)
 - `src/app/media`, `src/app/files` Route Handler che servono immagini/PDF solo se il contenuto è pubblico e autorizzato
 - `src/lib` accesso ai dati, validazione, upload, modulo contatti; `src/proxy.ts` protezione `/admin`
-- `supabase/migrations` schema ripetibile (0001 schema, 0002 immagine hero); `scripts/` backup, ripristino, smoke test
+- `supabase/migrations` schema ripetibile (0001 schema, 0002 immagine hero, 0003 interruttore progetti); `scripts/` backup, ripristino, smoke test
 - `import/covers-da-caricare` copertine fornite (NON pubblicate: vanno caricate dall'Admin collegandole agli articoli reali)
 
 ## Documentazione

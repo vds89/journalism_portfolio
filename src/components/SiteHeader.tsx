@@ -12,7 +12,7 @@ const links = [
   { href: "/contatti", label: "Contatti" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ showProjects = true }: { showProjects?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -31,7 +31,7 @@ export function SiteHeader() {
         </button>
         <nav aria-label="Principale">
           <ul id="main-nav" className="nav-list" data-open={open}>
-            {links.map((l) => (
+            {links.filter((l) => showProjects || l.href !== "/#altri-progetti").map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={() => setOpen(false)} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link>
               </li>

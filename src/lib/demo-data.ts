@@ -65,5 +65,5 @@ export const demoProfile: ProfileRow = {
   areas: "Ambiente\nSalute\nCultura",
   services: "Scrittura giornalistica\nRealizzazione di podcast\nProgetti di divulgazione, presentazioni di film e rassegne",
   public_email: null, linkedin_url: null, instagram_url: null,
-  portrait_path: "demo", portrait_alt: "", hero_image_path: "demo", updated_at: "2024-01-01T00:00:00Z",
+  portrait_path: "demo", portrait_alt: "", hero_image_path: "demo", show_projects: true, updated_at: "2024-01-01T00:00:00Z",
 };

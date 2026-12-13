@@ -62,6 +62,7 @@ export interface ProfileRow {
   portrait_path: string | null;
   portrait_alt: string;
   hero_image_path?: string | null;
+  show_projects?: boolean;
   updated_at: string;
 }
 
@@ -118,6 +119,7 @@ export interface PublicProfile {
   portraitUrl: string | null;
   portraitAlt: string;
   heroUrl: string | null;
+  showProjects: boolean;
 }
 
 export type ArticleSort = "recent" | "oldest" | "title";

@@ -244,6 +244,14 @@ export async function deleteProject(fd: FormData) {
   return flash("/admin/progetti", "ok", "Progetto eliminato.");
 }
 
+export async function setProjectsVisible(fd: FormData) {
+  await requireAdminAction();
+  const show = str(fd, "show") === "1";
+  const { error } = await admin().from("profile").update({ show_projects: show }).eq("id", 1);
+  if (error) return dbError("/admin/progetti", error.message);
+  return flash("/admin/progetti", "ok", show ? "La sezione «Altri progetti» è di nuovo visibile nel sito." : "La sezione «Altri progetti» è nascosta nel sito (Home e menu).");
+}
+
 // ---------------------------------------------------------------- profilo
 
 export async function saveProfile(fd: FormData) {

@@ -13,6 +13,7 @@ export default async function HomePage() {
   const [profile, featured, podcasts, projects] = await Promise.all([
     getProfile(), getFeaturedArticles(), getPodcasts(), getProjects(),
   ]);
+  const showProjects = profile.showProjects;
   const kinds = [...new Set(projects.map((p) => p.kind).filter(Boolean))].join(" · ") || DEFAULT_KINDS;
   return (
     <>
@@ -70,6 +71,7 @@ export default async function HomePage() {
         )}
       </section>
 
+      {showProjects && (
       <section id="altri-progetti" className="block" aria-labelledby="progetti">
         <div className="wrap">
           <div className="projects-head">
@@ -104,6 +106,7 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+      )}
 
       <section className="about-band" aria-labelledby="chi-sono">
         <div className={`wrap${profile.portraitUrl ? "" : " nopic"}`}>

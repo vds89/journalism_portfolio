@@ -71,6 +71,7 @@ export const toPublicProfile = (p: ProfileRow): PublicProfile => ({
   instagramUrl: p.instagram_url,
   portraitUrl: p.portrait_path ? mediaUrl("profile", "1", p.updated_at) : null,
   portraitAlt: p.portrait_alt,
+  showProjects: p.show_projects !== false,
   heroUrl: p.hero_image_path ? mediaUrl("hero", "1", p.updated_at) : null,
 });
 

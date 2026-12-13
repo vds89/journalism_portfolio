@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getProfile } from "@/lib/content";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const showProjects = await getProfile().then((p) => p.showProjects).catch(() => true);
   return (
     <>
       <a href="#contenuto" className="skip">Vai al contenuto</a>
-      <SiteHeader />
+      <SiteHeader showProjects={showProjects} />
       <main id="contenuto" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <div className="wrap">

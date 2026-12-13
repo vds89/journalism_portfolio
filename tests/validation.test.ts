@@ -42,3 +42,14 @@ describe("validazione articolo", () => {
 describe("slug", () => {
   it("toglie accenti e simboli", () => expect(slugify("Città & clima: l’età")).toBe("citta-clima-l-eta"));
 });
+
+import { toPublicProfile } from "@/lib/public-mapping";
+import { demoProfile } from "@/lib/demo-data";
+
+describe("interruttore «Altri progetti»", () => {
+  it("è visibile di default (anche se la colonna non esiste ancora) e si può nascondere", () => {
+    expect(toPublicProfile({ ...demoProfile, show_projects: undefined }).showProjects).toBe(true);
+    expect(toPublicProfile({ ...demoProfile, show_projects: true }).showProjects).toBe(true);
+    expect(toPublicProfile({ ...demoProfile, show_projects: false }).showProjects).toBe(false);
+  });
+});
