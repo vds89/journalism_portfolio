@@ -99,3 +99,5 @@ export function publishProblem(a: Publishable): string | null {
   if (a.pdf_visible && !a.pdf_path) return "Hai attivato il PDF ma non ne hai caricato uno.";
   return null;
 }
+
+export const PASSWORD_MIN = 12;

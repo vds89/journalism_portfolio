@@ -23,6 +23,9 @@ In **Progetti** c'è il pulsante «Nascondi la sezione dal sito»: se non ci son
 In fondo alla pagina puoi caricare l'**immagine di sfondo della presentazione** (orizzontale, almeno 1600 px): nella Home appare a destra, sfumata verso il testo. Senza immagine resta uno sfondo a tinta unita. La **foto per Chi sono** compare nella fascia «Chi sono» della Home e nella pagina Chi sono.
 Titolo, bio breve (Home), bio estesa (Chi sono), ambiti, servizi, email pubblica e link social, foto. Il destinatario del modulo contatti **non** si cambia da qui: si gestisce in Web3Forms.
 
+## Cambiare la password
+Menu **Account** in alto: inserisci la password attuale e scegli la nuova (almeno 12 caratteri, con maiuscole, minuscole, numeri e simboli).
+
 ## Se qualcosa non funziona
 - «Quota esaurita» o errori di caricamento: vedi `docs/QUOTE.md`.
 - Una volta al mese esegui un backup (`docs/BACKUP.md`) o chiedi al referente tecnico.

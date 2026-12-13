@@ -27,6 +27,7 @@ npm run dev
 ## Documentazione
 
 - [docs/DEPLOY.md](docs/DEPLOY.md) configurazione servizi e deploy
+- [docs/PASSAGGIO_CONSEGNA.md](docs/PASSAGGIO_CONSEGNA.md) cambio credenziali e passaggio degli account a Ilaria
 - [docs/GUIDA_ILARIA.md](docs/GUIDA_ILARIA.md) guida all'area riservata
 - [docs/BACKUP.md](docs/BACKUP.md) esportazione, backup, ripristino
 - [docs/QUOTE.md](docs/QUOTE.md) quote, limiti e comportamento al limite

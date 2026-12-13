@@ -10,7 +10,7 @@ import { sessionClient } from "@/lib/supabase-server";
 import { checkUploadedContent, checkUploadRequest, extensionFor, type UploadField } from "@/lib/uploads";
 import { fetchPageMetadata, type PageMetadata } from "@/lib/url-metadata";
 import {
-  articleSchema, firstError, podcastSchema, profileSchema, projectSchema, publishProblem,
+  articleSchema, firstError, PASSWORD_MIN, podcastSchema, profileSchema, projectSchema, publishProblem,
 } from "@/lib/validation";
 import { HOME_FEATURED_MAX } from "@/lib/types";
 
@@ -41,6 +41,23 @@ export async function login(fd: FormData) {
     return flash("/admin/login", "err", "Accesso non consentito.");
   }
   redirect("/admin");
+}
+
+export async function changePassword(fd: FormData) {
+  const email = await requireAdminAction();
+  const current = str(fd, "current");
+  const next = str(fd, "next");
+  const confirm = str(fd, "confirm");
+  const back = "/admin/account";
+  if (next.length < PASSWORD_MIN) return flash(back, "err", `La nuova password deve avere almeno ${PASSWORD_MIN} caratteri.`);
+  if (next !== confirm) return flash(back, "err", "Le due password nuove non coincidono.");
+  if (next === current) return flash(back, "err", "La nuova password deve essere diversa da quella attuale.");
+  const supabase = await sessionClient();
+  const check = await supabase.auth.signInWithPassword({ email, password: current });
+  if (check.error) return flash(back, "err", "La password attuale non è corretta.");
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) return flash(back, "err", "La password non rispetta le regole di sicurezza (lunghezza e complessità). Provane un'altra.");
+  return flash(back, "ok", "Password cambiata.");
 }
 
 export async function logout() {
