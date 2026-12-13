@@ -1,0 +1,16 @@
+import "server-only";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+export const BUCKET = "media";
+let client: SupabaseClient | null = null;
+
+/** Client con chiave service_role: usare solo su server, dopo i controlli di autorizzazione. */
+export function admin(): SupabaseClient {
+  if (!client) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) throw new Error("Supabase non configurato");
+    client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  }
+  return client;
+}
