@@ -1,5 +1,5 @@
 import type { PublicArticle } from "@/lib/types";
-import { formatDate } from "@/lib/format";
+import { formatDateShort } from "@/lib/format";
 
 /**
  * Scheda articolo. Il clic principale (titolo, area estesa dell'intera scheda) porta alla testata
@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format";
  */
 export function ArticleCard({ article }: { article: PublicArticle }) {
   const a = article;
-  const date = formatDate(a.publishedOn);
+  const date = formatDateShort(a.publishedOn);
   return (
     <article className="card">
       <div className="thumb">

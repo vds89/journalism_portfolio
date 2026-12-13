@@ -22,8 +22,8 @@ export function demoArticles(): ArticleRow[] {
       paywalled: i === 2,
       published_on: `${2020 + (i % 5)}-${month}-${day}`,
       status: i === 23 ? "draft" : "published",
-      image_path: null,
-      image_alt: "",
+      image_path: "demo",
+      image_alt: "Immagine di prova",
       image_credit: "",
       pdf_path: i === 1 || i === 4 ? "demo.pdf" : null,
       pdf_visible: i === 1 || i === 4,
@@ -43,7 +43,7 @@ export const demoPodcasts: PodcastRow[] = [
     description: "Descrizione dimostrativa del podcast.",
     youtube_url: "https://www.youtube.com/",
     spotify_url: "https://open.spotify.com/",
-    image_path: null, image_alt: "", position: 1, published: true, updated_at: "2024-01-01T00:00:00Z",
+    image_path: "demo", image_alt: "Copertina di prova", position: 1, published: true, updated_at: "2024-01-01T00:00:00Z",
   },
 ];
 
@@ -65,5 +65,5 @@ export const demoProfile: ProfileRow = {
   areas: "Ambiente\nSalute\nCultura",
   services: "Scrittura giornalistica\nRealizzazione di podcast\nProgetti di divulgazione, presentazioni di film e rassegne",
   public_email: null, linkedin_url: null, instagram_url: null,
-  portrait_path: null, portrait_alt: "", updated_at: "2024-01-01T00:00:00Z",
+  portrait_path: "demo", portrait_alt: "", hero_image_path: "demo", updated_at: "2024-01-01T00:00:00Z",
 };

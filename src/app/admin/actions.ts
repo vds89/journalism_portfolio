@@ -260,7 +260,7 @@ export async function saveProfile(fd: FormData) {
 
 // ---------------------------------------------------------------- file (chiamate dal browser)
 
-export type UploadKind = "article" | "podcast" | "project" | "profile";
+export type UploadKind = "article" | "podcast" | "project" | "profile" | "hero";
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 const TARGETS: Record<UploadKind, { table: string; image: string; pdf?: string }> = {
@@ -268,9 +268,10 @@ const TARGETS: Record<UploadKind, { table: string; image: string; pdf?: string }
   podcast: { table: "podcasts", image: "image_path" },
   project: { table: "projects", image: "image_path" },
   profile: { table: "profile", image: "portrait_path" },
+  hero: { table: "profile", image: "hero_image_path" },
 };
 
-const rowKey = (kind: UploadKind, id: string) => (kind === "profile" ? 1 : id);
+const rowKey = (kind: UploadKind, id: string) => (kind === "profile" || kind === "hero" ? 1 : id);
 
 function column(kind: UploadKind, field: UploadField): string | null {
   return field === "pdf" ? TARGETS[kind].pdf ?? null : TARGETS[kind].image;

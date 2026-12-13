@@ -29,6 +29,11 @@ export default async function ProfileAdmin({ searchParams }: { searchParams: Fla
         <button className="btn" type="submit">Salva profilo</button>
       </form>
       <div className="panel">
+        <h2>Immagine di sfondo della presentazione (Home)</h2>
+        <p className="hint">Paesaggio o immagine orizzontale, almeno 1600 px di larghezza. Nella Home appare a destra, sfumata verso il testo. Se non ne carichi una, resta uno sfondo a tinta unita.</p>
+        <Uploader kind="hero" id="1" field="image" label="Immagine di sfondo" hasFile={Boolean(p.hero_image_path)} currentUrl={mediaUrl("hero", "1", p.updated_at)} />
+      </div>
+      <div className="panel">
         <h2>Foto per Chi sono</h2>
         <Uploader kind="profile" id="1" field="image" label="Foto" hasFile={Boolean(p.portrait_path)} currentUrl={mediaUrl("profile", "1", p.updated_at)} />
       </div>

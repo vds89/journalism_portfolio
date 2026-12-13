@@ -61,6 +61,7 @@ export interface ProfileRow {
   instagram_url: string | null;
   portrait_path: string | null;
   portrait_alt: string;
+  hero_image_path?: string | null;
   updated_at: string;
 }
 
@@ -116,6 +117,7 @@ export interface PublicProfile {
   instagramUrl: string | null;
   portraitUrl: string | null;
   portraitAlt: string;
+  heroUrl: string | null;
 }
 
 export type ArticleSort = "recent" | "oldest" | "title";

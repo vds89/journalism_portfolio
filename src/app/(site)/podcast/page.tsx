@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 export default async function PodcastPage() {
   const podcasts = await getPodcasts();
   return (
-    <div className="wrap">
-      <div className="page-head"><h1>Podcast</h1></div>
-      {podcasts.length ? podcasts.map((p) => <PodcastRow key={p.id} podcast={p} />) : <p className="empty">Nessun podcast pubblicato al momento.</p>}
-    </div>
+    <>
+      <div className="wrap"><div className="page-head"><h1>Podcast</h1></div>
+      </div>
+      {podcasts.length ? podcasts.map((p) => <div key={p.id} className="podcast-band"><div className="wrap"><PodcastRow podcast={p} /></div></div>) : <div className="wrap"><p className="empty">Nessun podcast pubblicato al momento.</p></div>}
+    </>
   );
 }

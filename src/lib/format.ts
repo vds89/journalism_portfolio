@@ -5,6 +5,12 @@ export function formatDate(iso: string | null): string {
   return new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
 }
 
+export function formatDateShort(iso: string | null): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return "";
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}.${m}.${y}`;
+}
+
 export function slugify(input: string): string {
   const base = input
     .normalize("NFD")

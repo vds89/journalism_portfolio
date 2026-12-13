@@ -88,6 +88,11 @@ Progetti di divulgazione, presentazioni di film e rassegne',
 );
 insert into public.profile (id) values (1) on conflict (id) do nothing;
 
+alter table public.articles enable row level security;
+alter table public.podcasts enable row level security;
+alter table public.projects enable row level security;
+alter table public.profile enable row level security;
+
 do $$
 declare t text;
 begin

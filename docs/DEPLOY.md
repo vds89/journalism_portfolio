@@ -4,7 +4,7 @@ Non selezionare mai piani a pagamento, prove Pro o carte di credito. Account e p
 
 ## 1. Supabase (piano Free)
 1. supabase.com → New project → organizzazione **Free**. Scegli una regione UE (es. Frankfurt).
-2. **SQL Editor** → incolla ed esegui `supabase/migrations/0001_init.sql` (si può rieseguire senza danni). Crea tabelle, RLS e il bucket privato `media`.
+2. **SQL Editor** → incolla ed esegui **in ordine** `supabase/migrations/0001_init.sql` e `supabase/migrations/0002_hero_image.sql` (si possono rieseguire senza danni). Creano tabelle, RLS, il bucket privato `media` e la colonna per l'immagine di sfondo della Home.
 3. **Authentication → Providers → Email**: tieni attivo l'accesso con password; **disattiva "Allow new users to sign up"**.
 4. **Authentication → Users → Add user → Create new user**: email di Ilaria + password robusta, spunta "Auto Confirm User".
 5. **Project Settings → API**: copia URL, `anon` key e `service_role` key (quest'ultima è segreta).

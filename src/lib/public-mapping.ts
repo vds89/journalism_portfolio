@@ -6,7 +6,7 @@ import { PAGE_SIZE } from "./types";
 
 const version = (iso: string) => new Date(iso).getTime();
 
-export function mediaUrl(kind: "article" | "podcast" | "project" | "profile", id: string, updatedAt: string) {
+export function mediaUrl(kind: "article" | "podcast" | "project" | "profile" | "hero", id: string, updatedAt: string) {
   return `/media/${kind}/${id}?v=${version(updatedAt)}`;
 }
 
@@ -71,6 +71,7 @@ export const toPublicProfile = (p: ProfileRow): PublicProfile => ({
   instagramUrl: p.instagram_url,
   portraitUrl: p.portrait_path ? mediaUrl("profile", "1", p.updated_at) : null,
   portraitAlt: p.portrait_alt,
+  heroUrl: p.hero_image_path ? mediaUrl("hero", "1", p.updated_at) : null,
 });
 
 export function normalizeQuery(q: ArticleQuery) {

@@ -17,6 +17,7 @@ Menu **Home**: scegli fino a 6 articoli pubblicati e ordinali con «Sposta su/gi
 Aggiungi, modifica, carica la copertina/immagine. Metti la spunta «Pubblicato» per mostrarli. Il campo posizione ordina l'elenco.
 
 ## Profilo e contatti
+In fondo alla pagina puoi caricare l'**immagine di sfondo della presentazione** (orizzontale, almeno 1600 px): nella Home appare a destra, sfumata verso il testo. Senza immagine resta uno sfondo a tinta unita. La **foto per Chi sono** compare nella fascia «Chi sono» della Home e nella pagina Chi sono.
 Titolo, bio breve (Home), bio estesa (Chi sono), ambiti, servizi, email pubblica e link social, foto. Il destinatario del modulo contatti **non** si cambia da qui: si gestisce in Web3Forms.
 
 ## Se qualcosa non funziona
